@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060c" />
+    <meta name="format-detection" content="telephone=no, date=no, email=no" />
+    <title>Портфолио дизайнера для маркетплейсов</title>
+    <meta
+      name="description"
+      content="Портфолио дизайнера: баннеры, карточки товара, визуалы для маркетплейсов и простые решения для продаж."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #05060c;
+        --bg-soft: #0a0d18;
+        --surface: rgba(255, 255, 255, 0.05);
+        --surface-strong: rgba(255, 255, 255, 0.09);
+        --text: #f5f7ff;
+        --muted: #9aa3c0;
+        --accent: #00f0ff;
+        --accent-2: #ff2ee6;
+        --accent-3: #7a5cff;
+        --border: rgba(0, 240, 255, 0.22);
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+        --glow-cyan: 0 0 24px rgba(0, 240, 255, 0.35), 0 0 60px rgba(0, 240, 255, 0.12);
+        --glow-pink: 0 0 24px rgba(255, 46, 230, 0.35), 0 0 60px rgba(255, 46, 230, 0.12);
+        --radius: 24px;
+        --radius-sm: 16px;
+        --max: 1180px;
+        --font-display: "Unbounded", ui-sans-serif, sans-serif;
+        --font-body: "Plus Jakarta Sans", ui-sans-serif, -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font-body);
+        color: var(--text);
+        background:
+          radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.16), transparent 32%),
+          radial-gradient(circle at 88% 6%, rgba(255, 46, 230, 0.14), transparent 28%),
+          radial-gradient(circle at 50% 100%, rgba(122, 92, 255, 0.12), transparent 40%),
+          var(--bg);
+        line-height: 1.6;
+        overflow-x: hidden;
+        position: relative;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 240, 255, 0.045) 1px, transparent 1px);
+        background-size: 42px 42px;
+        mask-image: radial-gradient(circle at 50% 0%, black, transparent 65%);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -12% -8% auto;
+        height: 70vh;
+        background:
+          radial-gradient(circle at 20% 20%, rgba(0, 240, 255, 0.22), transparent 50%),
+          radial-gradient(circle at 80% 10%, rgba(255, 46, 230, 0.18), transparent 55%);
+        filter: blur(50px);
+        transform: translate3d(0, var(--parallax-offset, 0px), 0);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      img,
+      svg {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+      }
+
+      input,
+      textarea {
+        font-size: 16px;
+      }
+
+      a,
+      button {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 5.5rem 0;
+      }
+
+      section[id] {
+        scroll-margin-top: 92px;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        line-height: 1.15;
+        margin: 0 0 0.8rem;
+        letter-spacing: -0.01em;
+      }
+
+      .section-subtitle {
+        color: var(--muted);
+        max-width: 720px;
+        font-size: 1rem;
+        margin: 0 0 2rem;
+      }
+
+      .glass {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        position: relative;
+      }
+
+      .glass::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(255, 46, 230, 0.05) 40%, transparent 70%);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.7;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 0.95rem 1.35rem;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 0.95rem;
+        transition: transform 220ms ease, box-shadow 220ms ease, background 220ms ease, color 220ms ease, border-color 220ms ease;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), var(--accent-3) 55%, var(--accent-2));
+        color: #04060d;
+        box-shadow: var(--glow-cyan);
+      }
+
+      .btn-primary:hover {
+        box-shadow: var(--glow-cyan), var(--glow-pink);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        border-color: rgba(0, 240, 255, 0.3);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(0, 240, 255, 0.08);
+        color: #ffffff;
+        border-color: var(--accent);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        backdrop-filter: blur(18px);
+        background: rgba(5, 6, 12, 0.78);
+        border-bottom: 1px solid rgba(0, 240, 255, 0.16);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 74px;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #fff;
+        text-shadow: 0 0 18px rgba(0, 240, 255, 0.55);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.1rem;
+        align-items: center;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        font-size: 0.95rem;
+        transition: color 180ms ease;
+      }
+
+      .nav-links a:hover {
+        color: #fff;
+        text-shadow: 0 0 12px rgba(0, 240, 255, 0.5);
+      }
+
+      .menu-toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        color: var(--text);
+        font-size: 1.4rem;
+        cursor: pointer;
+      }
+
+      .hero {
+        padding: 5rem 0 3rem;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: clamp(2.2rem, 4.2vw, 4.4rem);
+        line-height: 1.02;
+        margin: 0 0 1rem;
+        letter-spacing: -0.02em;
+        background: linear-gradient(110deg, #ffffff 0%, var(--accent) 35%, var(--accent-3) 65%, var(--accent-2) 100%);
+        background-size: 220% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradientShift 8s linear infinite;
+        filter: drop-shadow(0 0 26px rgba(0, 240, 255, 0.28)) drop-shadow(0 0 46px rgba(255, 46, 230, 0.16));
+      }
+
+      .hero p {
+        font-size: 1.05rem;
+        color: var(--muted);
+        margin: 0 0 1.5rem;
+        max-width: 650px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.3rem;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.75rem 0.95rem;
+        border-radius: 999px;
+        background: rgba(0, 240, 255, 0.08);
+        color: #d9fbff;
+        border: 1px solid rgba(0, 240, 255, 0.3);
+        box-shadow: 0 0 20px rgba(0, 240, 255, 0.12);
+        width: fit-content;
+      }
+
+      .hero-card {
+        padding: 1.1rem;
+        border-radius: calc(var(--radius) + 4px);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+        background: linear-gradient(135deg, rgba(0, 240, 255, 0.22), rgba(255, 46, 230, 0.1) 55%, transparent 75%);
+        pointer-events: none;
+      }
+
+      .hero-card img {
+        border-radius: 18px;
+        width: 100%;
+        height: auto;
+      }
+
+      .hero-card small {
+        display: block;
+        padding-top: 0.8rem;
+        color: var(--muted);
+      }
+
+      .about-grid,
+      .trusted-grid,
+      .services-grid,
+      .process-grid,
+      .stats-grid {
+        display: grid;
+        gap: 1.2rem;
+      }
+
+      .about-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+
+      .about-card,
+      .service-card,
+      .process-card,
+      .trust-card,
+      .project-card,
+      .contact-card {
+        padding: 1.4rem;
+        border-radius: var(--radius);
+        transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+      }
+
+      .about-card:hover,
+      .service-card:hover,
+      .process-card:hover,
+      .trust-card:hover,
+      .project-card:hover,
+      .contact-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(0, 240, 255, 0.45);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.4), var(--glow-cyan);
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-top: 1.4rem;
+      }
+
+      .stat-card {
+        text-align: center;
+        padding: 1.4rem 1rem;
+      }
+
+      .stat-value {
+        font-family: var(--font-display);
+        font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: #ffffff;
+        text-shadow: 0 0 22px rgba(0, 240, 255, 0.4);
+      }
+
+      .stat-label {
+        color: var(--muted);
+        margin-top: 0.35rem;
+        font-size: 0.95rem;
+      }
+
+      .about-list {
+        padding-left: 1.1rem;
+        color: var(--muted);
+      }
+
+      .about-list li + li {
+        margin-top: 0.55rem;
+      }
+
+      .projects-grid {
+        display: grid;
+        gap: 1.35rem;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      }
+
+      .project-card {
+        overflow: hidden;
+        padding: 1rem;
+      }
+
+      .project-card img {
+        border-radius: 16px;
+        width: 100%;
+        height: auto;
+        margin-bottom: 1rem;
+      }
+
+      .project-meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-bottom: 0.45rem;
+      }
+
+      .project-card h3 {
+        margin: 0 0 0.6rem;
+        font-size: 1.15rem;
+      }
+
+      .project-card p {
+        margin: 0 0 0.9rem;
+        color: var(--muted);
+      }
+
+      .pill {
+        display: inline-block;
+        padding: 0.35rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(0, 240, 255, 0.1);
+        color: #d9fbff;
+        font-size: 0.82rem;
+        font-weight: 500;
+        border: 1px solid rgba(0, 240, 255, 0.32);
+        box-shadow: 0 0 14px rgba(0, 240, 255, 0.15);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .process-step {
+        width: 44px;
+        height: 44px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-3), var(--accent-2));
+        color: #04060d;
+        font-family: var(--font-display);
+        font-weight: 600;
+        box-shadow: var(--glow-cyan);
+        margin-bottom: 0.9rem;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .service-card ul {
+        padding-left: 1rem;
+        color: var(--muted);
+        margin: 0.7rem 0 0;
+      }
+
+      .trusted-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quote {
+        font-size: 1.05rem;
+        margin-bottom: 0.8rem;
+        color: #fff;
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 1.2rem;
+      }
+
+      .contact-card form {
+        display: grid;
+        gap: 0.9rem;
+      }
+
+      .form-success {
+        display: none;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.8rem 0.95rem;
+        border-radius: 14px;
+        background: rgba(0, 240, 255, 0.1);
+        border: 1px solid rgba(0, 240, 255, 0.28);
+        color: #e9f4ff;
+      }
+
+      .form-success.visible {
+        display: flex;
+        animation: successPop 0.45s ease both;
+      }
+
+      .form-success-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: #03131d;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .submit-btn.success {
+        background: linear-gradient(135deg, #4ade80, #22c55e);
+        color: #03140d;
+        box-shadow: 0 16px 34px rgba(34, 197, 94, 0.25);
+      }
+
+      .field {
+        display: grid;
+        gap: 0.35rem;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .field input,
+      .field textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        padding: 0.9rem 1rem;
+        border-radius: 14px;
+        outline: none;
+      }
+
+      .field textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      .field input:focus,
+      .field textarea:focus {
+        border-color: rgba(0, 240, 255, 0.55);
+        box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15), 0 0 20px rgba(0, 240, 255, 0.15);
+      }
+
+      .consent-field {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.6rem;
+        font-size: 0.88rem;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .consent-field input {
+        margin-top: 0.2rem;
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+        flex-shrink: 0;
+      }
+
+      .consent-field a {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+      }
+
+      .consent-field a:hover {
+        color: var(--accent);
+      }
+
+      .scroll-top {
+        position: fixed;
+        right: 1rem;
+        bottom: 1rem;
+        width: 50px;
+        height: 50px;
+        border: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--accent), var(--accent-3), var(--accent-2));
+        color: #04060d;
+        box-shadow: var(--glow-cyan);
+        cursor: pointer;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity 220ms ease, transform 220ms ease;
+        z-index: 1100;
+      }
+
+      .scroll-top.visible {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      footer {
+        padding: 1.5rem 0 3rem;
+        color: var(--muted);
+      }
+
+      .footer-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .socials {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 200% 50%;
+        }
+      }
+
+      @keyframes successPop {
+        from {
+          opacity: 0;
+          transform: translateY(8px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @media (max-width: 960px) {
+        .hero-grid,
+        .about-grid,
+        .projects-grid,
+        .contact-grid,
+        .services-grid,
+        .trusted-grid,
+        .process-grid,
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .container {
+          width: min(var(--max), calc(100% - 1.2rem));
+        }
+
+        .nav-links {
+          position: absolute;
+          top: 74px;
+          right: 0.6rem;
+          left: 0.6rem;
+          display: none;
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 1rem;
+          border-radius: 16px;
+          background: rgba(8, 9, 18, 0.97);
+          border: 1px solid var(--border);
+          box-shadow: var(--glow-cyan);
+        }
+
+        .nav-links.open {
+          display: flex;
+        }
+
+        .menu-toggle {
+          display: inline-block;
+        }
+
+        .hero {
+          padding-top: 3rem;
+        }
+
+        .section {
+          padding: 4.2rem 0;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .btn {
+          width: 100%;
+        }
+
+        .field input,
+        .field textarea {
+          font-size: 16px;
+        }
+
+        .socials {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .scroll-top {
+          right: 0.75rem;
+          bottom: 0.75rem;
+          width: 46px;
+          height: 46px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .section {
+          padding: 3.6rem 0;
+        }
+
+        .hero {
+          padding: 2.4rem 0 2rem;
+        }
+
+        .hero h1 {
+          font-size: clamp(1.9rem, 8vw, 2.8rem);
+        }
+
+        .section-title {
+          font-size: clamp(1.45rem, 6vw, 2rem);
+        }
+
+        .project-card,
+        .about-card,
+        .service-card,
+        .process-card,
+        .trust-card,
+        .contact-card {
+          padding: 1.1rem;
+        }
+
+        .pill {
+          font-size: 0.78rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <a href="#hero" class="brand">ROZALINA / DIGITAL</a>
+        <button class="menu-toggle" aria-label="Открыть меню">☰</button>
+        <nav class="nav-links" id="nav-links">
+          <a href="#hero">Главное</a>
+          <a href="#about">О себе</a>
+          <a href="#banners">Баннеры</a>
+          <a href="#cards">Карточки</a>
+          <a href="#photos">Фото</a>
+          <a href="#contact">Контакт</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="hero">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <div class="hero-badge">✦ Дизайн для маркетплейсов, карточек товара и рекламы</div>
+            <h1>Дизайн, который помогает продукту продавать</h1>
+            <p>
+              Делать простые и понятные визуалы для карточек, баннеров и рекламы. Помогаю делать материалы, которые выглядят аккуратно и понятно для клиента.
+            </p>
+            <div class="hero-actions">
+              <a href="#banners" class="btn btn-primary">Посмотреть работы</a>
+              <a href="#contact" class="btn btn-secondary">Обсудить проект</a>
+            </div>
+            <div class="hero-badge">Подхожу к задаче спокойно и по делу</div>
+          </div>
+          <div class="hero-card glass reveal">
+            <img src="assets/hero-cover.png" alt="AI-визуал: рабочее место дизайнера с неоновой подсветкой" />
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-card glass reveal">
+              <h2 class="section-title">Я делаю визуал, который помогает продавать</h2>
+              <p class="section-subtitle">
+                Помогаю создавать баннеры, карточки товара и простые визуальные решения для маркетплейсов и магазинов. Работаю так, чтобы материал был понятным, аккуратным и удобным для клиента.
+              </p>
+              <ul class="about-list">
+                <li>Смотрю на задачу и на результат</li>
+                <li>Учитываю требования площадки и формат</li>
+                <li>Делаю визуал понятным и аккуратным</li>
+                <li>Работаю быстро и без лишних сложностей</li>
+              </ul>
+            </div>
+            <div class="about-card glass reveal">
+              <h3 style="margin-top: 0;">Что можно заказать</h3>
+              <p style="color: var(--muted);">
+                Баннеры, карточки товара, рекламные материалы и простые визуальные решения под нужды проекта.
+              </p>
+              <div style="display:grid;gap:0.8rem;margin-top:1rem;">
+                <div class="pill">Маркетплейсы</div>
+                <div class="pill">Карточки товара</div>
+                <div class="pill">Реклама</div>
+                <div class="pill">Визуалы для магазина</div>
+              </div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card glass reveal">
+              <div class="stat-value" data-target="12" data-suffix="+">0</div>
+              <div class="stat-label">готовых решений в портфолио</div>
+            </div>
+            <div class="stat-card glass reveal">
+              <div class="stat-value" data-target="3" data-suffix="+">0</div>
+              <div class="stat-label">направления работы</div>
+            </div>
+            <div class="stat-card glass reveal">
+              <div class="stat-value" data-target="100" data-suffix="%">0</div>
+              <div class="stat-label">внимания к деталям</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="banners">
+        <div class="container">
+          <h2 class="section-title reveal">Примеры баннеров</h2>
+          <p class="section-subtitle reveal">
+            Баннеры для карточек, акций и рекламы — простой и понятный визуал, который помогает продукту выделяться.
+          </p>
+          <div class="projects-grid">
+            <article class="project-card glass reveal">
+              <img src="assets/banners/banner-perfume.png" alt="Баннер парфюма Éclat Luxe" />
+              <div class="pill">Промо-баннер</div>
+              <h3>Легкий акцент на продукте</h3>
+              <p>Задача: выделить товар на фоне конкурентов и повысить внимание к офферу.</p>
+              <span class="project-meta">Задача / Решение / Результат</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/banners/banner-electronics.png" alt="Баннер скидок на технику" />
+              <div class="pill">Маркетинговый баннер</div>
+              <h3>Сильная фокусировка на предложении</h3>
+              <p>Превращаю оффер в понятную и визуально цепляющую композицию.</p>
+              <span class="project-meta">Коммерческий визуал</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/banners/banner-croissant.png" alt="Баннер продвижения круассана" />
+              <div class="pill">Акционный баннер</div>
+              <h3>Умная подача для тизера</h3>
+              <p>Сочетание цвета, ритма и акцентов для быстрых решений и высокой читаемости.</p>
+              <span class="project-meta">Реклама / продажи</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/banners/banner-iphone.png" alt="Баннер скидки на iPhone 15 Pro" />
+              <div class="pill">Скидочный баннер</div>
+              <h3>Чёткий оффер и понятная выгода</h3>
+              <p>Работаю с процентами, таймером и акцентами, чтобы предложение считывалось мгновенно.</p>
+              <span class="project-meta">Промо / продажи</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cards">
+        <div class="container">
+          <h2 class="section-title reveal">Примеры карточек товара</h2>
+          <p class="section-subtitle reveal">
+            Делюсь примерами карточек, которые делают товар понятнее и удобнее для просмотра.
+          </p>
+          <div class="projects-grid">
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-bouquet.png" alt="Карточка товара: букет роз" />
+              <div class="pill">WB / Ozon</div>
+              <h3>Структура карточки под продажи</h3>
+              <p>Продуктовый визуал с сильным фокусом на ключевом преимуществе и удобстве восприятия.</p>
+              <span class="project-meta">Маркетплейс / карточка товара</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-spray-a.png" alt="Карточка товара: парфюмированный спрей для тела" />
+              <div class="pill">Понятная подача</div>
+              <h3>Визуал под покупательское поведение</h3>
+              <p>Учитываю структуру внимания, акценты, композицию и требования площадки.</p>
+              <span class="project-meta">UI / commerce / карточка</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-tshirt.png" alt="Карточка товара: oversize футболка" />
+              <div class="pill">Продажи</div>
+              <h3>Товар выглядит сильнее</h3>
+              <p>Сильный кадр, грамотная иерархия и акценты под комбинацию контента и оффера.</p>
+              <span class="project-meta">Визуал / карточка / маркетплейс</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-piercing.png" alt="Карточка товара: кольцо для пирсинга" />
+              <div class="pill">Премиум-деталь</div>
+              <h3>Технические характеристики продают</h3>
+              <p>Материал, размер и гарантии вынесены на первый план для уверенной покупки.</p>
+              <span class="project-meta">Маркетплейс / карточка товара</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-nailpolish.png" alt="Карточка товара: лак для ногтей" />
+              <div class="pill">Бьюти</div>
+              <h3>Акцент на текстуре и цвете</h3>
+              <p>Крупный план продукта и понятные преимущества для быстрого решения о покупке.</p>
+              <span class="project-meta">Маркетплейс / карточка товара</span>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/cards/card-sneakers.png" alt="Карточка товара: женские кроссовки" />
+              <div class="pill">Одежда и обувь</div>
+              <h3>Комфорт как ключевое преимущество</h3>
+              <p>Иконки характеристик и ракурс товара помогают быстро донести пользу.</p>
+              <span class="project-meta">Маркетплейс / карточка товара</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="photos">
+        <div class="container">
+          <h2 class="section-title reveal">Фото и визуалы</h2>
+          <p class="section-subtitle reveal">
+            Могу показать и фото, и простые визуальные решения для соцсетей, рекламы и карточек товара.
+          </p>
+          <div class="projects-grid">
+            <article class="project-card glass reveal">
+              <img src="assets/photos/visual-perfume-equilibre.png" alt="AI-визуал парфюма Équilibre на закате" />
+              <div class="pill">Фото</div>
+              <h3>Коммерческий кадр</h3>
+              <p>Работа с атмосферой, светом и эмоциональным восприятием продукта.</p>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/photos/visual-iphone-set.png" alt="AI-визуал техники на фоне ночного города" />
+              <div class="pill">AI-визуал</div>
+              <h3>Современный генеративный контент</h3>
+              <p>Сочетаю генеративные инструменты с продуманной постановкой кадра для сильной подачи.</p>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/photos/visual-perfume-noir.png" alt="AI-визуал парфюма Éclat Noir" />
+              <div class="pill">Mood / концепт</div>
+              <h3>Атмосферная подача</h3>
+              <p>Визуал не только как картинка, а как способ передать смысл, настроение и ценность продукта.</p>
+            </article>
+            <article class="project-card glass reveal">
+              <img src="assets/photos/visual-watch.png" alt="AI-визуал часов на мраморной поверхности" />
+              <div class="pill">AI-визуал</div>
+              <h3>Премиальная предметная съёмка</h3>
+              <p>Точный свет, материалы и композиция для люксовой подачи товара.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Как я работаю</h2>
+          <p class="section-subtitle reveal">
+            Простой путь от идеи до готового результата без лишних шагов.
+          </p>
+          <div class="process-grid">
+            <div class="process-card glass reveal">
+              <div class="process-step">1</div>
+              <h3>Бриф и задача</h3>
+              <p>Сначала разбираем задачу, продукт, целевую аудиторию и ожидания.</p>
+            </div>
+            <div class="process-card glass reveal">
+              <div class="process-step">2</div>
+              <h3>Концепт и направление</h3>
+              <p>Выстраиваю визуальное решение и подбираю композицию, стиль и акценты.</p>
+            </div>
+            <div class="process-card glass reveal">
+              <div class="process-step">3</div>
+              <h3>Создание визуала</h3>
+              <p>Делаю баннер, карточку товара, фото или AI-визуал в нужном формате.</p>
+            </div>
+            <div class="process-card glass reveal">
+              <div class="process-step">4</div>
+              <h3>Доработка и финал</h3>
+              <p>Вношу правки, довожу материал до нужного результата и передаю в рабочем виде.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Что я могу сделать</h2>
+          <p class="section-subtitle reveal">
+            Визуальные решения под реальные задачи: от баннера до карточки товара и коммерческого контента.
+          </p>
+          <div class="services-grid">
+            <div class="service-card glass reveal">
+              <h3>Баннеры</h3>
+              <ul>
+                <li>Для карточек</li>
+                <li>Для рекламы</li>
+                <li>Для акций и промо</li>
+              </ul>
+            </div>
+            <div class="service-card glass reveal">
+              <h3>Карточки товара</h3>
+              <ul>
+                <li>Wildberries</li>
+                <li>Ozon</li>
+                <li>Понятная подача</li>
+              </ul>
+            </div>
+            <div class="service-card glass reveal">
+              <h3>Визуалы для магазина</h3>
+              <ul>
+                <li>Фото и контент</li>
+                <li>Простые и аккуратные материалы</li>
+                <li>Под задачу бизнеса</li>
+              </ul>
+            </div>
+            <div class="service-card glass reveal">
+              <h3>AI-решения</h3>
+              <ul>
+                <li>Генеративный контент</li>
+                <li>Концепты и идеи</li>
+                <li>Современный визуальный подход</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Почему мне доверяют</h2>
+          <p class="section-subtitle reveal">
+            Важно не только красиво, но и понятно для клиента и покупателя.
+          </p>
+          <div class="trusted-grid">
+            <div class="trust-card glass reveal">
+              <p class="quote">«Смотрю на задачу с точки зрения клиента и продукта, чтобы визуал был понятным и полезным.»</p>
+              <span class="project-meta">Подход к работе</span>
+            </div>
+            <div class="trust-card glass reveal">
+              <p class="quote">«Учитываю формат площадки и делаю материал так, чтобы его было удобно воспринимать.»</p>
+              <span class="project-meta">Понимание формата</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="container contact-grid">
+          <div class="contact-card glass reveal">
+            <h2 class="section-title">Готовы сделать визуал, который работает?</h2>
+            <p class="section-subtitle">
+              Напишите, если нужен баннер, карточка товара или простой визуал для вашего продукта.
+            </p>
+            <a href="https://t.me/sesha_nyan" data-open-external class="btn btn-primary" style="margin-top: 0.4rem;">Написать в Telegram</a>
+          </div>
+          <div class="contact-card glass reveal">
+            <form id="contactForm">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" placeholder="Ваше имя" required />
+              </div>
+              <div class="field">
+                <label for="contact">Телефон или Telegram</label>
+                <input id="contact" name="contact" type="text" placeholder="+7 900 000-00-00 или @username" required />
+              </div>
+              <div class="field">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" placeholder="Нужен баннер, карточка товара, фото или AI-визуал..." required></textarea>
+              </div>
+              <label class="consent-field">
+                <input id="consent" name="consent" type="checkbox" required />
+                <span>Соглашаюсь с <a href="privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a> и обработкой персональных данных</span>
+              </label>
+              <div class="form-success" id="formSuccess" aria-live="polite">
+                <div class="form-success-icon">✓</div>
+                <div>Открылся Telegram с готовым сообщением — нажмите там «Отправить».</div>
+              </div>
+              <button class="btn btn-primary submit-btn" id="submitBtn" type="submit">Отправить</button>
+              <p id="formMessage" style="color: var(--muted); margin: 0;"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-row">
+        <div>© 2026 Rozalina / Digital · <a href="privacy.html">Политика конфиденциальности</a></div>
+        <div class="socials">
+          <a href="https://t.me/sesha_nyan" data-open-external>Telegram @sesha_nyan</a>
+          <a href="mailto:hello@example.com" data-open-external>Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTopBtn" aria-label="Наверх">↑</button>
+
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('nav-links');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      document.querySelectorAll('a[data-open-external]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          const url = link.getAttribute('href');
+          if (!url || !url.startsWith('http') && !url.startsWith('mailto:')) {
+            return;
+          }
+
+          event.preventDefault();
+          const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
+
+          if (!newWindow) {
+            window.location.href = url;
+          }
+        });
+      });
+
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const isOpen = nav.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        navLinks.forEach((link) => {
+          link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.addEventListener('click', (event) => {
+          const clickedInsideNav = nav.contains(event.target);
+          const clickedToggle = toggle.contains(event.target);
+
+          if (!clickedInsideNav && !clickedToggle && nav.classList.contains('open')) {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && nav.classList.contains('open')) {
+            nav.classList.remove('open');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      const updateParallax = () => {
+        document.documentElement.style.setProperty('--parallax-offset', `${window.scrollY * 0.08}px`);
+      };
+
+      updateParallax();
+      window.addEventListener('scroll', updateParallax, { passive: true });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+
+              if (entry.target.classList.contains('stat-value')) {
+                animateCounter(entry.target);
+              }
+
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      document.querySelectorAll('.reveal, .stat-value').forEach((el) => observer.observe(el));
+
+      function animateCounter(element) {
+        const target = Number(element.dataset.target || 0);
+        const suffix = element.dataset.suffix || '';
+        const duration = 1200;
+        const startTime = performance.now();
+
+        const step = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const value = Math.round(target * eased);
+          element.textContent = `${value}${suffix}`;
+
+          if (progress < 1) {
+            requestAnimationFrame(step);
+          } else {
+            element.textContent = `${target}${suffix}`;
+          }
+        };
+
+        requestAnimationFrame(step);
+      }
+
+      const toggleScrollTop = () => {
+        if (window.scrollY > 600) {
+          scrollTopBtn?.classList.add('visible');
+        } else {
+          scrollTopBtn?.classList.remove('visible');
+        }
+      };
+
+      toggleScrollTop();
+      window.addEventListener('scroll', toggleScrollTop, { passive: true });
+
+      scrollTopBtn?.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Без бота сайт не может сам написать вам в личку — это ограничение Telegram.
+      // Поэтому кнопка открывает чат с вами в Telegram с уже готовым текстом заявки:
+      // человеку останется нажать «Отправить» в самом Telegram, и сообщение придёт
+      // в личные сообщения как обычное.
+      const TELEGRAM_USERNAME = 'sesha_nyan';
+
+      const form = document.getElementById('contactForm');
+      const message = document.getElementById('formMessage');
+      const successBox = document.getElementById('formSuccess');
+      const submitBtn = document.getElementById('submitBtn');
+
+      if (form) {
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const isValid = form.checkValidity();
+
+          if (!isValid) {
+            form.reportValidity();
+            return;
+          }
+
+          const data = new FormData(form);
+          const text =
+            `Новая заявка с сайта\n` +
+            `Имя: ${data.get('name')}\n` +
+            `Контакт: ${data.get('contact')}\n` +
+            `Сообщение: ${data.get('message')}`;
+
+          const telegramUrl = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(text)}`;
+          window.open(telegramUrl, '_blank', 'noopener,noreferrer');
+
+          submitBtn.classList.add('success');
+          submitBtn.textContent = 'Открыл Telegram ✓';
+          successBox?.classList.add('visible');
+          message.textContent = 'Осталось нажать «Отправить» в открывшемся Telegram.';
+          form.reset();
+
+          window.setTimeout(() => {
+            submitBtn.classList.remove('success');
+            submitBtn.textContent = 'Отправить';
+            successBox?.classList.remove('visible');
+          }, 3000);
+        });
+      }
+    </script>
+  </body>
+</html>
